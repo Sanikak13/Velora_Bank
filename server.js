@@ -196,6 +196,9 @@ app.post("/api/banking/transfer", apiLimiter, protect, async (req, res) => {
   } catch (error) { console.error(error); res.status(500).json({ message: "Transfer failed." }); }
 });
 
+app.get("/admin", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "admin.html"));
+});
 app.get("*", (req, res) => res.sendFile(path.join(__dirname, "public", "index.html")));
 
 const PORT = process.env.PORT || 3000;
